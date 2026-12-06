@@ -79,8 +79,10 @@
   function renderContact() {
     var items = [];
     if (CONFIG.phoneSet) items.push(['Phone', '<a href="' + telHref(CONFIG.phone) + '">' + esc(CONFIG.phone) + '</a>']);
+    if (CONFIG.phone2Set) items.push(['Phone', '<a href="' + telHref(CONFIG.phone2) + '">' + esc(CONFIG.phone2) + '</a>']);
     if (CONFIG.emailSet) items.push(['Email', '<a href="mailto:' + esc(CONFIG.email) + '">' + esc(CONFIG.email) + '</a>']);
     if (CONFIG.addressSet) items.push(['Address', esc(CONFIG.address)]);
+    if (CONFIG.gstinSet) items.push(['GSTIN', esc(CONFIG.gstin)]);
     if (CONFIG.whatsappSet) items.push(['WhatsApp', '<a href="' + waHref('Hello PrimeX, I would like pricing for my project.') + '" target="_blank" rel="noopener">Chat with us</a>']);
 
     $('#contact-cards').innerHTML = items.length
