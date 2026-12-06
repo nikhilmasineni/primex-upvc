@@ -62,7 +62,7 @@
       if (!s.emailConfigured) box.appendChild(h('div', { class: 'banner bad', text: 'Email alerts are off because the server has no mail settings. Quote requests are still saved here, but you will not be emailed.' }));
       else if (s.unsentEmails) box.appendChild(h('div', { class: 'banner bad', text: s.unsentEmails + ' quote request(s) have not been emailed yet. The server retries every few minutes, or open the request and press Resend email.' }));
       var nb = $('#newBadge'); nb.hidden = !s.newEnquiries; nb.textContent = s.newEnquiries;
-      var f = s.settings; $('#s-phone').value = f.phone; $('#s-email').value = f.email; $('#s-whatsapp').value = f.whatsapp; $('#s-address').value = f.address;
+      var f = s.settings; $('#s-phone').value = f.phone; $('#s-phone2').value = f.phone2; $('#s-gstin').value = f.gstin; $('#s-email').value = f.email; $('#s-whatsapp').value = f.whatsapp; $('#s-address').value = f.address;
       return s;
     });
   }
@@ -172,7 +172,7 @@
   /* ---- settings ---- */
   $('#setForm').addEventListener('submit', function (e) {
     e.preventDefault(); $('#setErr').textContent = '';
-    api('PUT', '/api/admin/settings', { phone: $('#s-phone').value, email: $('#s-email').value, whatsapp: $('#s-whatsapp').value, address: $('#s-address').value })
+    api('PUT', '/api/admin/settings', { phone: $('#s-phone').value, phone2: $('#s-phone2').value, gstin: $('#s-gstin').value, email: $('#s-email').value, whatsapp: $('#s-whatsapp').value, address: $('#s-address').value })
       .then(function () { toast('Saved. The website updates right away.'); loadSummary(); })
       .catch(function (err) { $('#setErr').textContent = err.message; });
   });
