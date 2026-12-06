@@ -128,11 +128,13 @@ app.use('/fonts', express.static(path.join(PUBLIC, 'fonts'), longCache));
 app.use('/css', express.static(path.join(PUBLIC, 'css'), { maxAge: '7d' }));
 app.use('/js', express.static(path.join(PUBLIC, 'js'), { maxAge: '7d' }));
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d', index: false, dotfiles: 'deny' }));
-app.use('/admin', express.static(path.join(PUBLIC, 'admin'), { maxAge: 0, index: 'index.html' }));
+// The owner panel lives at /admin by default. Set ADMIN_PATH (letters, numbers, - or _) to hide it at a secret address instead.
+const ADMIN_PATH = (process.env.ADMIN_PATH || 'admin').replace(/[^a-zA-Z0-9_-]/g, '') || 'admin';
+app.use('/' + ADMIN_PATH, express.static(path.join(PUBLIC, 'admin'), { maxAge: 0, index: 'index.html' }));
 app.get('/favicon.ico', (req, res) => res.sendFile(path.join(PUBLIC, 'img', 'favicon.png')));
 app.get('/robots.txt', (req, res) => {
   const base = (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
-  res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /account\nDisallow: /request-pricing\nDisallow: /reset-password\nDisallow: /api\nSitemap: ${base}/sitemap.xml\n`);
+  res.type('text/plain').send(`User-agent: *\n${ADMIN_PATH === 'admin' ? 'Disallow: /admin\n' : ''}Disallow: /account\nDisallow: /request-pricing\nDisallow: /reset-password\nDisallow: /api\nSitemap: ${base}/sitemap.xml\n`);
 });
 app.get('/sitemap.xml', (req, res) => {
   const base = (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
