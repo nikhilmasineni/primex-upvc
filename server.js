@@ -70,10 +70,14 @@ function publicConfig() {
   const s = getSettings();
   return {
     phone: s.phone,
+    phone2: s.phone2,
+    gstin: s.gstin,
     email: s.email,
     whatsapp: s.whatsapp,
     address: s.address,
     phoneSet: !isPlaceholder('phone', s.phone),
+    phone2Set: !isPlaceholder('phone2', s.phone2),
+    gstinSet: !isPlaceholder('gstin', s.gstin),
     emailSet: !isPlaceholder('email', s.email),
     whatsappSet: !isPlaceholder('whatsapp', s.whatsapp),
     addressSet: !isPlaceholder('address', s.address),
@@ -427,6 +431,8 @@ adm.put('/settings', (req, res) => {
   const b = req.body || {};
   const next = {
     phone: clean(b.phone, 30),
+    phone2: clean(b.phone2, 30),
+    gstin: clean(b.gstin, 20).toUpperCase(),
     email: clean(b.email, 120),
     whatsapp: clean(b.whatsapp, 20).replace(/\D/g, ''),
     address: clean(b.address, 300),
